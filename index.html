@@ -3,946 +3,728 @@
 <head>
   <meta charset="UTF-8">
   <title>Pulse Glide - Free HTML5 Game</title>
-  <meta name="description" content="Play Pulse Glide - Tap to keep the neon drone airborne as it glides through pulsing light rings, creating rhythmic trail waves.">
+  <meta name="description" content="Play Pulse Glide - Tap to keep the dot airborne while collecting random powerups in a sleek black-and-white setting.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="theme-color" content="#0a0a1a">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pulse Glide - Free HTML5 Game">
-  <meta property="og:description" content="Play Pulse Glide - Tap to keep the neon drone airborne as it glides through pulsing light rings, creating rhythmic trail waves.">
+  <meta property="og:description" content="Play Pulse Glide - Tap to keep the dot airborne while collecting random powerups in a sleek black-and-white setting.">
   <meta property="og:url" content="https://balinti.github.io/pulse-glide/">
-  <meta property="og:image" content="https://balinti.github.io/pulse-glide/og.png">
+  <meta property="og:image" content="https://balinti.github.io/pulse-glide/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pulse Glide - Free HTML5 Game">
-  <meta name="twitter:description" content="Play Pulse Glide - Tap to keep the neon drone airborne as it glides through pulsing light rings, creating rhythmic trail waves.">
-  <meta name="twitter:image" content="https://balinti.github.io/pulse-glide/og.png">
+  <meta name="twitter:description" content="Play Pulse Glide - Tap to keep the dot airborne while collecting random powerups in a sleek black-and-white setting.">
+  <meta name="twitter:image" content="https://balinti.github.io/pulse-glide/og-image.jpg">
+
+  <link rel="canonical" href="https://balinti.github.io/pulse-glide/">
 
   <!-- AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4099346100621490" crossorigin="anonymous"></script>
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     html, body {
       width: 100%; height: 100%;
-      background: #0b1020;
+      background: #05050f;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
       font-family: 'Segoe UI', system-ui, sans-serif;
-      overflow: hidden;
-      user-select: none;
-      -webkit-user-select: none;
+      color: #ccc;
+      overflow-x: hidden;
     }
-
-    #ad-bar {
+    body { touch-action: none; }
+    #game-wrap {
+      position: relative;
       width: 100%;
       max-width: 420px;
-      min-height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(0,0,0,0.3);
       flex-shrink: 0;
-      padding: 4px 0;
     }
-
-    #game-wrapper {
-      width: 100%;
-      max-width: 420px;
-      flex: 1 1 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-    }
-
-    #canvas-container {
-      position: relative;
-      width: 100%;
-      /* aspect ratio maintained by JS */
-    }
-
     canvas {
       display: block;
       width: 100%;
-      height: 100%;
       touch-action: none;
     }
-
-    #footer {
-      width: 100%;
+    #info {
       max-width: 420px;
-      padding: 8px 16px;
-      background: rgba(0,0,0,0.5);
-      color: #8899cc;
-      font-size: 11px;
-      line-height: 1.6;
+      width: 100%;
+      padding: 18px 16px 40px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #888;
       flex-shrink: 0;
     }
-
-    #footer h2 {
-      font-size: 12px;
-      color: #aabbee;
-      margin-bottom: 4px;
-      font-weight: 600;
-    }
-
-    #footer p { color: #6677aa; }
-
-    @media (max-height: 640px) {
-      #footer { display: none; }
-    }
+    #info h2 { color: #aaa; font-size: 15px; margin-bottom: 6px; }
+    #info h3 { color: #999; font-size: 13px; margin: 12px 0 4px; }
+    #info ul  { padding-left: 18px; margin-bottom: 6px; }
+    #info p   { margin-bottom: 4px; }
   </style>
 </head>
 <body>
+<div id="game-wrap"><canvas id="c"></canvas></div>
 
-<div id="ad-bar">
-  <!-- ad placeholder -->
-</div>
-
-<div id="game-wrapper">
-  <div id="canvas-container">
-    <canvas id="c"></canvas>
-  </div>
-</div>
-
-<div id="footer">
-  <h2>How to Play Pulse Glide</h2>
-  <p>Tap or press Space/Enter to toggle your neon drone between top (Cyan) and bottom (Magenta) lanes. Match the colored gate of each ring to survive. Hit the Perfect timing window to charge your energy dash. Build combos for high scores!</p>
-</div>
+<section id="info" aria-label="About Pulse Glide">
+  <h2>Pulse Glide — Beat Gates</h2>
+  <p>A hyper-casual rhythm game where you glide through neon gates in sync with the beat.</p>
+  <h3>How to Play</h3>
+  <ul>
+    <li><strong>Tap / Space / Enter</strong> — pulse-dash upward</li>
+    <li>Pass through <strong>open gates</strong> (bright ring) to score and build combo</li>
+    <li>Passing a <strong>closed gate</strong> breaks your combo but doesn't kill</li>
+    <li><strong>Gold Overcharge Gates</strong> instantly boost your multiplier</li>
+    <li>Avoid <strong>red laser bars</strong> after ~45 s — they are lethal</li>
+    <li>Don't touch the top or bottom walls</li>
+  </ul>
+  <h3>FAQ</h3>
+  <p><strong>Does the high score save?</strong> Yes — stored in your browser's localStorage.</p>
+  <p><strong>Mobile friendly?</strong> Yes, tap anywhere on the canvas to play.</p>
+  <p><strong>What is the beat?</strong> Gates open/close on a visual metronome. Learn the rhythm to chain combos and climb the multiplier.</p>
+</section>
 
 <script>
-(function(){
+(function () {
 'use strict';
 
-// ─── Constants ───────────────────────────────────────────────────────────────
-const LOGIC_W = 420, LOGIC_H = 750;
-const LS_KEY = 'pulseglide_best_v1';
-const BPM_BASE = 100;
-const LANE_TOP = LOGIC_H * 0.33;
-const LANE_BOT = LOGIC_H * 0.67;
-const PLAYER_X = LOGIC_W * 0.22;
-const RING_START_X = LOGIC_W + 60;
-const RING_GAP_H = 90;          // half-height of ring
-const GATE_H = 44;              // half-height of each gate
-const DRONE_R = 11;
-const PERFECT_SCORE = 150;
-const HIT_SCORE    = 40;
-const ENERGY_MAX   = 100;
-const DASH_DURATION = 48;       // frames
-const INVULN_DURATION = 56;
-const SHAKE_DECAY = 0.82;
-
-// Colors
-const COL_CYAN    = '#00ffe0';
-const COL_MAGENTA = '#ff00cc';
-const COL_BG      = '#0b1020';
-
-// ─── State ───────────────────────────────────────────────────────────────────
+// ── Canvas & HiDPI ──────────────────────────────────────────────────────────
 const canvas = document.getElementById('c');
-const ctx = canvas.getContext('2d');
+const ctx    = canvas.getContext('2d');
+const DPR    = Math.min(window.devicePixelRatio || 1, 3);
 
-let DPR, scale, offsetY;
-let gameState = 'start'; // 'start' | 'playing' | 'gameover'
-let best = parseInt(localStorage.getItem(LS_KEY)) || 0;
+const LW = 420, LH = 750; // logical dimensions
 
-// Game variables
-let score, combo, energy, rings, particles, trailPoints;
-let playerLane, playerY, playerTargetY;
-let speed, spawnInterval, spawnTimer;
-let difficulty, diffTimer;
-let dashTimer, invulnTimer, dashMultiplier;
-let shakeX, shakeY, shakeStrength;
-let hue, hueTimer;
-let frameCount;
-let perfectWindowFraction; // fraction of beat period that's "perfect"
-let beatPeriod; // frames per beat at current BPM
-let inputConsumed;
-
-// ─── Canvas sizing ───────────────────────────────────────────────────────────
 function resize() {
-  const wrapper = document.getElementById('canvas-container');
-  const parent  = document.getElementById('game-wrapper');
-
-  const availW = parent.clientWidth;
-  const availH = parent.clientHeight;
-
-  // Fit LOGIC_W x LOGIC_H into available space
-  scale = Math.min(availW / LOGIC_W, availH / LOGIC_H);
-  const dispW = Math.floor(LOGIC_W * scale);
-  const dispH = Math.floor(LOGIC_H * scale);
-
-  wrapper.style.width  = dispW + 'px';
-  wrapper.style.height = dispH + 'px';
-
-  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const wrap   = document.getElementById('game-wrap');
+  const dispW  = wrap.clientWidth;
+  const dispH  = Math.round(dispW * LH / LW);
   canvas.width  = dispW * DPR;
   canvas.height = dispH * DPR;
   canvas.style.width  = dispW + 'px';
   canvas.style.height = dispH + 'px';
-  ctx.setTransform(1,0,0,1,0,0);
-  ctx.scale(DPR * scale, DPR * scale);
+}
+resize();
+window.addEventListener('resize', resize);
+
+// logical-to-canvas helpers
+const lx = v => v * canvas.width  / LW;
+const ly = v => v * canvas.height / LH;
+
+// ── Persistence ─────────────────────────────────────────────────────────────
+let best = parseInt(localStorage.getItem('pg2_best') || '0', 10);
+
+// ── Constants ───────────────────────────────────────────────────────────────
+const GRAVITY      = 1900;   // logical px/s²
+const DASH_VY      = -500;   // instant up velocity on tap
+const DOT_X        = 105;    // fixed logical x
+const DOT_R        = 10;
+const WALL_H       = 32;     // top/bottom wall thickness
+const GATE_W       = 16;     // gate ring thickness
+const GATE_SPACING = 240;    // logical px between gates
+const BPM          = 90;
+const BEAT_S       = 60 / BPM;
+const BASE_SPEED   = 155;    // world scroll speed (logical px/s)
+
+// ── Deterministic gate pattern ───────────────────────────────────────────────
+// Each entry: [gapCenterY_frac, gapHalf, type]  type: 'n'=normal, 'o'=overcharge
+const SECTIONS = [
+  // 0–10 s  : wide, slow, easy
+  { t: 10, bpg: 4, pats: [
+    [.35,110,'n'],[.65,110,'n'],[.5,120,'n'],
+    [.4, 110,'n'],[.6, 110,'n'],[.5,115,'n'],
+  ]},
+  // 10–25 s : alternating high/low
+  { t: 25, bpg: 3, pats: [
+    [.3, 95,'n'],[.7, 95,'n'],[.3, 95,'n'],
+    [.7, 95,'n'],[.5,100,'o'],[.3, 95,'n'],
+    [.7, 95,'n'],
+  ]},
+  // 25–45 s : tighter, overcharge sprinkled
+  { t: 45, bpg: 3, pats: [
+    [.35,85,'n'],[.65,85,'n'],[.5, 80,'o'],
+    [.3, 80,'n'],[.7, 80,'n'],[.35,78,'n'],
+    [.7, 78,'n'],[.5, 88,'o'],
+  ]},
+  // 45 s+   : fast, lasers, tight
+  { t: Infinity, bpg: 2, pats: [
+    [.35,75,'n'],[.65,75,'n'],[.5, 73,'o'],
+    [.3, 70,'n'],[.7, 70,'n'],[.35,72,'n'],
+    [.65,72,'n'],[.5, 80,'o'],
+  ]},
+];
+
+function secIdx(t) {
+  let acc = 0;
+  for (let i = 0; i < SECTIONS.length; i++) {
+    acc += i === 0 ? SECTIONS[i].t : SECTIONS[i].t - SECTIONS[i-1].t;
+    if (t < SECTIONS[i].t || i === SECTIONS.length - 1) return i;
+  }
+  return SECTIONS.length - 1;
 }
 
-window.addEventListener('resize', resize);
-resize();
+// ── Game state ───────────────────────────────────────────────────────────────
+let gState; // 'start' | 'playing' | 'gameover'
 
-// ─── Input ───────────────────────────────────────────────────────────────────
-function handleInput() {
-  if (inputConsumed) return;
-  inputConsumed = true;
+let dot, gates, lasers, parts;
+let scrollX, runTime, beatIdx;
+let score, scoreVis, combo, mult;
+let shakeT, hue, beatFlash;
+let gateGenX, patIdx;
+let lastTS;
 
-  if (gameState === 'start') {
-    startGame();
-  } else if (gameState === 'gameover') {
-    startGame();
-  } else if (gameState === 'playing') {
-    playerAction();
+function initGame() {
+  dot       = { y: LH / 2, vy: 0, trail: [] };
+  gates     = [];
+  lasers    = [];
+  parts     = [];
+  scrollX   = 0;
+  runTime   = 0;
+  beatIdx   = 0;
+  score     = 0;
+  scoreVis  = 0;
+  combo     = 0;
+  mult      = 1;
+  shakeT    = 0;
+  hue       = 185;
+  beatFlash = 0;
+  patIdx    = 0;
+  gateGenX  = LW + 50;
+  lastTS    = null;
+  // pre-fill screen
+  while (gateGenX < LW + LW) { spawnGate(); }
+}
+
+// ── Gate spawning ────────────────────────────────────────────────────────────
+function spawnGate() {
+  const si = secIdx(runTime);
+  const sec = SECTIONS[si];
+  const [cf, gh, type] = sec.pats[patIdx % sec.pats.length];
+  patIdx++;
+
+  const playH = LH - WALL_H * 2;
+  const cy    = WALL_H + cf * playH;
+  const top   = Math.max(WALL_H + DOT_R + 2, cy - gh);
+  const bot   = Math.min(LH - WALL_H - DOT_R - 2, cy + gh);
+
+  gates.push({ wx: gateGenX, top, bot, type, passed: false, hit: false,
+               labelT: 0, label: '', sparkT: 0 });
+  gateGenX += GATE_SPACING;
+}
+
+function spawnLaser() {
+  // deterministic Y based on patIdx
+  const frac = 0.18 + ((patIdx * 7919) % 100) / 100 * 0.64;
+  const y    = WALL_H + frac * (LH - WALL_H * 2);
+  lasers.push({ wx: gateGenX + 60, y, w: 55, h: 7, alpha: 0, done: false });
+}
+
+// ── Particles ────────────────────────────────────────────────────────────────
+function emitParts(x, y, n, spd, ph, sz, life) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const v = spd * (.4 + Math.random() * .6);
+    parts.push({ x, y, vx: Math.cos(a)*v, vy: Math.sin(a)*v,
+                 life, ml: life, sz: sz * (.5 + Math.random()*.5),
+                 hue: ph + (Math.random()-.5)*30 });
   }
 }
 
-canvas.addEventListener('pointerdown', e => { e.preventDefault(); inputConsumed = false; handleInput(); });
+// ── Input ────────────────────────────────────────────────────────────────────
+function onInput() {
+  if (gState === 'start') {
+    gState = 'playing';
+    initGame();
+  } else if (gState === 'playing') {
+    dot.vy = DASH_VY;
+    emitParts(dot.x || DOT_X, dot.y, 6, 130, hue, 3, .35);
+  } else if (gState === 'gameover') {
+    gState = 'playing';
+    initGame();
+  }
+}
+
+document.addEventListener('pointerdown', e => { e.preventDefault(); onInput(); });
 window.addEventListener('keydown', e => {
-  if (e.code === 'Space' || e.code === 'Enter') { inputConsumed = false; handleInput(); }
+  if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); onInput(); }
 });
 
-// ─── Game init ───────────────────────────────────────────────────────────────
-function startGame() {
-  gameState   = 'playing';
-  score       = 0;
-  combo       = 0;
-  energy      = 0;
-  rings       = [];
-  particles   = [];
-  trailPoints = [];
-  playerLane  = 0;          // 0 = top (cyan), 1 = bottom (magenta)
-  playerY     = LANE_TOP;
-  playerTargetY = LANE_TOP;
-  speed       = 3.2;
-  spawnInterval = 90;
-  spawnTimer  = 40;
-  difficulty  = 0;
-  diffTimer   = 0;
-  dashTimer   = 0;
-  invulnTimer = 0;
-  dashMultiplier = 1;
-  shakeX = shakeY = shakeStrength = 0;
-  hue     = 0;
-  hueTimer= 0;
-  frameCount = 0;
-  perfectWindowFraction = 0.28;
-  beatPeriod = Math.round(60 / BPM_BASE * 60); // frames at 60fps
-  inputConsumed = false;
+// ── Update ───────────────────────────────────────────────────────────────────
+function update(dt) {
+  runTime += dt;
 
-  spawnRing();
-}
+  // speed & section
+  const si  = secIdx(runTime);
+  const spd = BASE_SPEED + si * 35 + Math.min(runTime * 2, 90);
 
-// ─── Player action ───────────────────────────────────────────────────────────
-function playerAction() {
-  // Dash if energy full
-  if (energy >= ENERGY_MAX && dashTimer <= 0) {
-    triggerDash();
-    return;
-  }
-  // Toggle lane
-  toggleLane();
-}
+  // beat
+  const prevB = beatIdx;
+  beatIdx = Math.floor(runTime / BEAT_S);
+  if (beatIdx !== prevB) beatFlash = 1;
+  beatFlash = Math.max(0, beatFlash - dt * 5);
 
-function toggleLane() {
-  playerLane = playerLane === 0 ? 1 : 0;
-  playerTargetY = playerLane === 0 ? LANE_TOP : LANE_BOT;
-  spawnBurst(PLAYER_X, playerY, playerLane === 0 ? COL_CYAN : COL_MAGENTA, 12);
-}
+  // scroll
+  scrollX += spd * dt;
 
-function triggerDash() {
-  dashTimer   = DASH_DURATION;
-  invulnTimer = INVULN_DURATION;
-  dashMultiplier = 2.5;
-  energy = 0;
-  // Dash trail burst
-  for (let i = 0; i < 30; i++) {
-    particles.push(makeDashParticle());
-  }
-}
+  // dot physics
+  dot.vy += GRAVITY * dt;
+  dot.y  += dot.vy * dt;
 
-// ─── Ring spawning ────────────────────────────────────────────────────────────
-function spawnRing() {
-  // Decide type: 0=normal (one gate safe), 1=split (both safe, one has perfect band)
-  const isSplit = difficulty > 2 && Math.random() < 0.25 + difficulty * 0.04;
-  // Which lane is safe (for normal) or which has perfect (for split)
-  const safeLane = Math.random() < 0.5 ? 0 : 1;
-  // Color theme of ring (cyan/magenta)
-  const topColor = 0;   // 0=cyan lane
-  const botColor = 1;   // 1=magenta lane
+  // trail
+  dot.trail.push({ x: DOT_X, y: dot.y, l: 1 });
+  if (dot.trail.length > 20) dot.trail.shift();
+  for (const t of dot.trail) t.l -= dt * 4.5;
+  dot.trail = dot.trail.filter(t => t.l > 0);
 
-  rings.push({
-    x: RING_START_X,
-    split: isSplit,
-    safeLane,          // for normal: only this lane survives; for split: both survive, this has perfect band
-    passed: false,
-    checked: false,
-    perfectChecked: false,
-    beatPhase: (frameCount % beatPeriod) / beatPeriod, // phase when spawned, used for perfect sync
-    age: 0,
-    glowPulse: 0,
-  });
-}
+  // particle trail
+  if (Math.random() < .45) emitParts(DOT_X, dot.y, 1, 45, hue, 2.2, .28);
 
-// ─── Perfect window ───────────────────────────────────────────────────────────
-// A ring is at "perfect" timing if it crosses player X within a window around a beat
-function isInPerfectWindow(ring) {
-  // We track a beatTimer that counts frames; every beatPeriod frames is a beat
-  // Perfect if (frameCount mod beatPeriod) / beatPeriod < perfectWindowFraction/2 or > 1-perfectWindowFraction/2
-  const phase = (frameCount % beatPeriod) / beatPeriod;
-  const half = perfectWindowFraction / 2;
-  return phase < half || phase > 1 - half;
-}
-
-// ─── Particles ───────────────────────────────────────────────────────────────
-function makePart(x, y, col, vx, vy, life, size) {
-  return { x, y, col, vx, vy, life, maxLife: life, size };
-}
-
-function spawnBurst(x, y, col, n) {
-  for (let i = 0; i < n; i++) {
-    const ang = (Math.PI * 2 * i / n) + Math.random() * 0.4;
-    const spd = 1.5 + Math.random() * 3;
-    particles.push(makePart(x, y, col, Math.cos(ang)*spd, Math.sin(ang)*spd, 28+Math.random()*18, 3+Math.random()*3));
-  }
-}
-
-function spawnPerfectBurst(x, y) {
-  const col = '#ffffff';
-  for (let i = 0; i < 20; i++) {
-    const ang = Math.random() * Math.PI * 2;
-    const spd = 2 + Math.random() * 4;
-    particles.push(makePart(x, y, col, Math.cos(ang)*spd, Math.sin(ang)*spd, 35+Math.random()*20, 2+Math.random()*4));
-  }
-  // Ripple ring
-  particles.push({ type:'ripple', x, y, r:4, maxR:70, life:30, maxLife:30, col:'#ffffff' });
-}
-
-function makeDashParticle() {
-  const y = playerY + (Math.random()-0.5)*30;
-  return makePart(PLAYER_X - 5, y,
-    `hsl(${180+Math.random()*60},100%,70%)`,
-    -(1+Math.random()*4), (Math.random()-0.5)*1.5,
-    20+Math.random()*20, 2+Math.random()*4);
-}
-
-// ─── Difficulty ramp ─────────────────────────────────────────────────────────
-function rampDifficulty() {
-  diffTimer++;
-  if (diffTimer % 300 === 0) { // every 5 seconds at 60fps
-    difficulty++;
-    speed = Math.min(speed + 0.25, 8.5);
-    spawnInterval = Math.max(spawnInterval - 6, 42);
-    perfectWindowFraction = Math.max(perfectWindowFraction - 0.012, 0.10);
-    beatPeriod = Math.max(beatPeriod - 2, 22);
-  }
-}
-
-// ─── Update ───────────────────────────────────────────────────────────────────
-function update() {
-  frameCount++;
-  hueTimer = (hueTimer + 0.3) % 360;
-
-  // Player lerp
-  playerY += (playerTargetY - playerY) * 0.22;
-
-  // Trail
-  trailPoints.unshift({ x: PLAYER_X, y: playerY, age: 0 });
-  if (trailPoints.length > 24) trailPoints.length = 24;
-  trailPoints.forEach(p => p.age++);
-
-  // Dash state
-  if (dashTimer > 0) {
-    dashTimer--;
-    if (dashTimer <= 0) dashMultiplier = 1;
-  }
-  if (invulnTimer > 0) invulnTimer--;
-
-  // Screen shake
-  if (shakeStrength > 0.3) {
-    shakeX = (Math.random()-0.5) * shakeStrength * 2;
-    shakeY = (Math.random()-0.5) * shakeStrength * 2;
-    shakeStrength *= SHAKE_DECAY;
-  } else {
-    shakeX = shakeY = shakeStrength = 0;
+  // wall death
+  if (dot.y - DOT_R < WALL_H || dot.y + DOT_R > LH - WALL_H) {
+    doGameOver(); return;
   }
 
-  // Spawn rings
-  spawnTimer--;
-  if (spawnTimer <= 0) {
-    spawnRing();
-    spawnTimer = spawnInterval + Math.floor(Math.random() * 20);
+  // hue drift with multiplier
+  hue = Math.min(280, 185 + (mult - 1) * 26);
+
+  // shake decay
+  shakeT = Math.max(0, shakeT - dt);
+
+  // score lerp
+  scoreVis += (score - scoreVis) * Math.min(1, dt * 8);
+
+  // spawn more gates
+  while (gateGenX < scrollX + LW + GATE_SPACING) {
+    spawnGate();
+    if (si >= 3 && patIdx % 4 === 0) spawnLaser();
   }
 
-  rampDifficulty();
+  // update particles
+  for (const p of parts) {
+    p.x  += p.vx * dt;
+    p.y  += p.vy * dt;
+    p.vy += 200 * dt;
+    p.life -= dt;
+  }
+  parts = parts.filter(p => p.life > 0);
 
-  // Move rings
-  const currentSpeed = dashTimer > 0 ? speed * 1.6 : speed;
-  for (let i = rings.length - 1; i >= 0; i--) {
-    const r = rings[i];
-    r.x -= currentSpeed;
-    r.age++;
-    r.glowPulse = (r.glowPulse + 0.12) % (Math.PI * 2);
+  // beat fraction for gate open/close
+  const bf = (runTime % BEAT_S) / BEAT_S; // 0..1
+  const open = bf < .55; // open for first 55% of each beat
 
-    // Off-screen
-    if (r.x < -80) {
-      rings.splice(i, 1);
-      continue;
-    }
+  // gates
+  for (const g of gates) {
+    const gx = g.wx - scrollX; // screen X (logical)
+    g.labelT  = Math.max(0, g.labelT  - dt);
+    g.sparkT  = Math.max(0, g.sparkT  - dt);
 
-    // Collision check: when ring center crosses player x
-    if (!r.checked && r.x <= PLAYER_X + DRONE_R && r.x >= PLAYER_X - currentSpeed - 2) {
-      r.checked = true;
-      checkCollision(r);
+    if (!g.passed && !g.hit) {
+      const cx = gx + GATE_W / 2;
+      if (cx >= DOT_X - DOT_R - 1 && cx < DOT_X + DOT_R) {
+        if (open) {
+          // dot in gap?
+          if (dot.y - DOT_R > g.top && dot.y + DOT_R < g.bot) {
+            passGate(g);
+          } else {
+            breakCombo(g, 'MISS');
+          }
+        } else {
+          breakCombo(g, beatIdx % 2 === 0 ? 'EARLY' : 'LATE');
+        }
+      }
     }
   }
+  gates = gates.filter(g => g.wx - scrollX > -80);
 
-  // Particles
-  for (let i = particles.length - 1; i >= 0; i--) {
-    const p = particles[i];
-    if (p.type === 'ripple') {
-      p.r += (p.maxR - p.r) * 0.18;
-      p.life--;
-      if (p.life <= 0) particles.splice(i, 1);
-      continue;
+  // lasers
+  for (const lb of lasers) {
+    lb.alpha = Math.min(1, lb.alpha + dt * 1.8);
+    const lx2 = lb.wx - scrollX;
+    if (!lb.done && lx2 < DOT_X + DOT_R && lx2 + lb.w > DOT_X - DOT_R) {
+      if (Math.abs(dot.y - lb.y) < lb.h / 2 + DOT_R) {
+        doGameOver(); return;
+      }
     }
-    p.x  += p.vx;
-    p.y  += p.vy;
-    p.vy += 0.06;
-    p.vx *= 0.96;
-    p.life--;
-    if (p.life <= 0) particles.splice(i, 1);
+    if (lx2 + lb.w < 0) lb.done = true;
   }
+  lasers = lasers.filter(lb => lb.wx - scrollX > -200);
 }
 
-// ─── Collision ────────────────────────────────────────────────────────────────
-function checkCollision(ring) {
-  const inCorrectLane = playerLane === ring.safeLane || ring.split;
-  if (!inCorrectLane && invulnTimer <= 0) {
-    triggerGameOver();
-    return;
+function passGate(g) {
+  g.passed = true;
+  combo++;
+  if (g.type === 'o') {
+    mult = Math.min(8, mult + 1);
+  } else if (combo % 5 === 0) {
+    mult = Math.min(8, mult + 1);
   }
-
-  // Perfect window check
-  const perfect = isInPerfectWindow(ring);
-  const base = perfect ? PERFECT_SCORE : HIT_SCORE;
-  const mult = Math.max(1, Math.floor(combo / 5)) * dashMultiplier;
-
-  if (inCorrectLane) {
-    combo++;
-    score += Math.floor(base * mult);
-    if (score > best) {
-      best = score;
-      localStorage.setItem(LS_KEY, best);
-    }
-
-    if (perfect) {
-      energy = Math.min(energy + 28, ENERGY_MAX);
-      spawnPerfectBurst(PLAYER_X, playerY);
-      shakeStrength = 2.5;
-    } else {
-      energy = Math.min(energy + 10, ENERGY_MAX);
-      spawnBurst(PLAYER_X, playerY, playerLane === 0 ? COL_CYAN : COL_MAGENTA, 6);
-    }
-  }
+  score += 10 * mult;
+  if (score > best) { best = score; localStorage.setItem('pg2_best', best); }
+  g.label  = combo >= 10 ? 'PERFECT!' : combo >= 5 ? 'GREAT' : 'OPEN';
+  g.labelT = .8;
+  emitParts(DOT_X, dot.y, g.type === 'o' ? 22 : 14,
+            g.type === 'o' ? 210 : 160,
+            g.type === 'o' ? 45  : hue, 4, .55);
+  if (combo % 10 === 0) shakeT = .18;
 }
 
-function triggerGameOver() {
-  gameState = 'gameover';
-  shakeStrength = 14;
-  if (score > best) {
-    best = score;
-    localStorage.setItem(LS_KEY, best);
-  }
-  spawnBurst(PLAYER_X, playerY, '#ff3333', 24);
+function breakCombo(g, label) {
+  g.hit    = true;
+  combo    = 0;
+  mult     = Math.max(1, mult - 1);
+  g.label  = label;
+  g.labelT = .9;
+  g.sparkT = .5;
+  emitParts(DOT_X, dot.y, 7, 95, 20, 2.8, .38);
 }
 
-// ─── Draw ─────────────────────────────────────────────────────────────────────
-function draw() {
+function doGameOver() {
+  gState = 'gameover';
+  shakeT = .65;
+  emitParts(DOT_X, dot.y, 32, 230, hue, 5.5, .75);
+  if (score > best) { best = score; localStorage.setItem('pg2_best', best); }
+}
+
+// ── Render ────────────────────────────────────────────────────────────────────
+function render() {
+  const W = canvas.width, H = canvas.height;
+  const shOx = shakeT > 0 ? (Math.random()-.5) * shakeT * 14 * DPR : 0;
+  const shOy = shakeT > 0 ? (Math.random()-.5) * shakeT * 14 * DPR : 0;
+
   ctx.save();
-  ctx.translate(shakeX, shakeY);
+  ctx.translate(shOx, shOy);
 
   // Background
-  const grad = ctx.createLinearGradient(0, 0, 0, LOGIC_H);
-  grad.addColorStop(0, '#0b1020');
-  grad.addColorStop(1, '#0d0820');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, LOGIC_W, LOGIC_H);
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#05050f');
+  bg.addColorStop(1, '#0a0a1e');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
 
-  // Lane divider
+  // Beat flash
+  if (beatFlash > 0) {
+    ctx.save();
+    ctx.globalAlpha = beatFlash * .07;
+    ctx.fillStyle = `hsl(${hue},80%,60%)`;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+
+  if (gState === 'start') {
+    drawStart(W, H);
+  } else {
+    drawWorld(W, H);
+    drawHUD(W, H);
+    if (gState === 'gameover') drawGameOver(W, H);
+  }
+
+  ctx.restore();
+}
+
+function drawStart(W, H) {
   ctx.save();
-  ctx.strokeStyle = 'rgba(255,255,255,0.06)';
-  ctx.lineWidth = 1;
-  ctx.setLineDash([8, 16]);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  ctx.font = `bold ${lx(46)}px 'Segoe UI',system-ui,sans-serif`;
+  ctx.fillStyle = '#fff';
+  ctx.shadowColor = `hsl(185,90%,65%)`;
+  ctx.shadowBlur = lx(22);
+  ctx.fillText('PULSE GLIDE', W/2, H * .33);
+  ctx.shadowBlur = 0;
+
+  ctx.font = `${lx(14)}px 'Segoe UI',system-ui,sans-serif`;
+  ctx.fillStyle = 'rgba(255,255,255,.5)';
+  ctx.fillText('Beat Gates', W/2, H * .33 + lx(38));
+
+  const pulse = .6 + .4 * Math.sin(Date.now() / 480);
+  ctx.globalAlpha = pulse;
+  ctx.font = `bold ${lx(17)}px 'Segoe UI',system-ui,sans-serif`;
+  ctx.fillStyle = `hsl(185,80%,65%)`;
+  ctx.fillText('TAP TO START', W/2, H * .55);
+  ctx.globalAlpha = 1;
+
+  ctx.font = `${lx(11)}px 'Segoe UI',system-ui,sans-serif`;
+  ctx.fillStyle = 'rgba(255,255,255,.28)';
+  ctx.fillText('Tap / Space / Enter to pulse upward', W/2, H * .62);
+  ctx.fillText('Pass open gates • Gold rings = multiplier boost', W/2, H * .655);
+  ctx.fillText('Laser bars (after 45s) are lethal', W/2, H * .69);
+  if (best > 0) {
+    ctx.fillStyle = 'rgba(255,255,255,.4)';
+    ctx.font = `${lx(12)}px 'Segoe UI',system-ui,sans-serif`;
+    ctx.fillText(`BEST  ${best}`, W/2, H * .74);
+  }
+  ctx.restore();
+}
+
+function drawWorld(W, H) {
+  // Walls
+  ctx.fillStyle = '#111126';
+  ctx.fillRect(0, 0, W, ly(WALL_H));
+  ctx.fillRect(0, H - ly(WALL_H), W, ly(WALL_H));
+
+  ctx.strokeStyle = `hsl(${hue},65%,38%)`;
+  ctx.lineWidth   = lx(2);
   ctx.beginPath();
-  ctx.moveTo(0, LOGIC_H * 0.5);
-  ctx.lineTo(LOGIC_W, LOGIC_H * 0.5);
-  ctx.stroke();
+  ctx.moveTo(0, ly(WALL_H)); ctx.lineTo(W, ly(WALL_H)); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(0, H - ly(WALL_H)); ctx.lineTo(W, H - ly(WALL_H)); ctx.stroke();
+
+  // Metronome dashed line
+  const bf2 = (runTime % BEAT_S) / BEAT_S;
+  const mx  = lx(bf2 * LW);
+  ctx.save();
+  ctx.globalAlpha = .12 + beatFlash * .22;
+  ctx.strokeStyle = `hsl(${hue},80%,65%)`;
+  ctx.lineWidth   = lx(1);
+  ctx.setLineDash([ly(7), ly(7)]);
+  ctx.beginPath();
+  ctx.moveTo(mx, ly(WALL_H)); ctx.lineTo(mx, H - ly(WALL_H)); ctx.stroke();
   ctx.setLineDash([]);
   ctx.restore();
 
-  // Lane glow lines
-  drawLaneGlow();
+  // Lasers
+  const bf3 = (runTime % BEAT_S) / BEAT_S;
+  const open = bf3 < .55;
+  for (const lb of lasers) {
+    const lbx = lx(lb.wx - scrollX);
+    ctx.save();
+    ctx.globalAlpha = lb.alpha * .88;
+    const lg = ctx.createLinearGradient(lbx, 0, lbx + lx(lb.w), 0);
+    lg.addColorStop(0,   'rgba(255,30,30,0)');
+    lg.addColorStop(.25, 'rgba(255,55,55,1)');
+    lg.addColorStop(.75, 'rgba(255,55,55,1)');
+    lg.addColorStop(1,   'rgba(255,30,30,0)');
+    ctx.fillStyle = lg;
+    ctx.fillRect(lbx, ly(lb.y - lb.h*2), lx(lb.w), ly(lb.h*4));
+    ctx.globalAlpha = lb.alpha;
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(lbx, ly(lb.y - lb.h*.5), lx(lb.w), ly(lb.h));
+    ctx.restore();
+  }
 
-  // Rings
-  rings.forEach(drawRing);
+  // Gates
+  for (const g of gates) {
+    const gx = g.wx - scrollX;
+    if (gx > LW + 20 || gx < -GATE_W - 10) continue;
+    const bf4 = (runTime % BEAT_S) / BEAT_S;
+    const isOpen = bf4 < .55;
 
-  // Trail
-  drawTrail();
+    let rc, gc2;
+    if (g.type === 'o') { rc = '#ffd700'; gc2 = 'rgba(255,215,0,'; }
+    else if (g.hit)     { rc = '#ff4444'; gc2 = 'rgba(255,68,68,'; }
+    else if (isOpen)    { rc = `hsl(${hue},80%,65%)`; gc2 = `hsla(${hue},80%,65%,`; }
+    else                { rc = `hsl(${hue},35%,28%)`;  gc2 = `hsla(${hue},35%,28%,`; }
+
+    const gxPx  = lx(gx);
+    const gwPx  = lx(GATE_W);
+    const topH  = ly(g.top) - ly(WALL_H);
+    const botH  = ly(LH - WALL_H) - ly(g.bot);
+
+    // Glow halo
+    ctx.save();
+    ctx.globalAlpha = isOpen ? .3 : .12;
+    ctx.filter = `blur(${lx(5)}px)`;
+    ctx.fillStyle = gc2 + '1)';
+    ctx.fillRect(gxPx - lx(4), ly(WALL_H), gwPx + lx(8), topH);
+    ctx.fillRect(gxPx - lx(4), ly(g.bot),  gwPx + lx(8), botH);
+    ctx.filter = 'none';
+    ctx.restore();
+
+    // Ring body
+    ctx.save();
+    ctx.fillStyle  = rc;
+    ctx.globalAlpha = isOpen ? 1 : .55;
+    ctx.fillRect(gxPx, ly(WALL_H), gwPx, topH);
+    ctx.fillRect(gxPx, ly(g.bot),  gwPx, botH);
+    ctx.restore();
+
+    // Gap guide line
+    if (isOpen) {
+      ctx.save();
+      ctx.strokeStyle = rc;
+      ctx.globalAlpha = .28;
+      ctx.lineWidth   = lx(1);
+      ctx.setLineDash([ly(4), ly(4)]);
+      ctx.beginPath();
+      ctx.moveTo(gxPx + gwPx/2, ly(g.top));
+      ctx.lineTo(gxPx + gwPx/2, ly(g.bot));
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    // Sparks on hit
+    if (g.sparkT > 0) {
+      ctx.save();
+      ctx.globalAlpha = g.sparkT * .9;
+      ctx.fillStyle   = '#ffaa00';
+      for (let i = 0; i < 6; i++) {
+        const sx2 = gxPx + (Math.random()-.5) * lx(28);
+        const sy2 = ly(g.top + Math.random() * (g.bot - g.top));
+        ctx.fillRect(sx2, sy2, lx(2), ly(2));
+      }
+      ctx.restore();
+    }
+
+    // Label
+    if (g.labelT > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, g.labelT * 2.2);
+      ctx.font = `bold ${lx(12)}px 'Segoe UI',system-ui,sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.fillStyle = g.label === 'PERFECT!' ? '#ffd700'
+                    : g.label === 'GREAT'    ? '#aaffaa'
+                    : g.label === 'OPEN'     ? '#88ff88'
+                    : '#ff8888';
+      ctx.fillText(g.label, gxPx + gwPx/2,
+        ly(g.top) - ly(8) - (1 - g.labelT) * ly(16));
+      ctx.restore();
+    }
+  }
 
   // Particles
-  drawParticles();
-
-  // Drone
-  drawDrone();
-
-  // HUD
-  drawHUD();
-
-  ctx.restore();
-}
-
-function drawLaneGlow() {
-  // top lane edge glow
-  const cg = ctx.createLinearGradient(0, LANE_TOP - 30, 0, LANE_TOP + 30);
-  cg.addColorStop(0, 'rgba(0,255,224,0)');
-  cg.addColorStop(0.5, 'rgba(0,255,224,0.07)');
-  cg.addColorStop(1, 'rgba(0,255,224,0)');
-  ctx.fillStyle = cg;
-  ctx.fillRect(0, LANE_TOP - 30, LOGIC_W, 60);
-
-  const mg = ctx.createLinearGradient(0, LANE_BOT - 30, 0, LANE_BOT + 30);
-  mg.addColorStop(0, 'rgba(255,0,204,0)');
-  mg.addColorStop(0.5, 'rgba(255,0,204,0.07)');
-  mg.addColorStop(1, 'rgba(255,0,204,0)');
-  ctx.fillStyle = mg;
-  ctx.fillRect(0, LANE_BOT - 30, LOGIC_W, 60);
-}
-
-function drawRing(ring) {
-  const { x, split, safeLane, glowPulse } = ring;
-  const pulse = 0.7 + 0.3 * Math.sin(glowPulse);
-
-  // Ring frame (vertical bar)
-  const ringW = 18;
-  const ringTop = LOGIC_H * 0.5 - RING_GAP_H;
-  const ringBot = LOGIC_H * 0.5 + RING_GAP_H;
-
-  // Top gate (cyan)
-  const topSafe = safeLane === 0 || split;
-  const botSafe = safeLane === 1 || split;
-
-  // Top gate
-  drawGate(x, ringTop, ringW, GATE_H, topSafe ? COL_CYAN : '#440033', topSafe, pulse);
-  // Bot gate
-  drawGate(x, ringBot, ringW, GATE_H, botSafe ? COL_MAGENTA : '#003344', botSafe, pulse);
-
-  // Perfect band (bright line on the safe/perfect side for split, or safe side for normal)
-  const phase = (frameCount % beatPeriod) / beatPeriod;
-  const half = perfectWindowFraction / 2;
-  const inPerfect = phase < half || phase > 1 - half;
-  if (inPerfect && Math.abs(x - PLAYER_X) < 55) {
-    // Highlight perfect zone on ring
-    const gy = safeLane === 0 ? ringTop : ringBot;
+  for (const p of parts) {
+    const a = Math.max(0, p.life / p.ml);
     ctx.save();
-    ctx.globalAlpha = 0.45 + 0.3 * Math.sin(frameCount * 0.3);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(x - ringW/2 - 2, gy - GATE_H, ringW + 4, 3);
-    ctx.restore();
-  }
-
-  // Connector
-  ctx.save();
-  ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(x, ringTop - GATE_H);
-  ctx.lineTo(x, ringBot + GATE_H);
-  ctx.stroke();
-  ctx.restore();
-}
-
-function drawGate(cx, cy, w, h, col, safe, pulse) {
-  ctx.save();
-  if (safe) {
-    // Glow
-    ctx.shadowColor = col;
-    ctx.shadowBlur = 14 * pulse;
-    // Filled gate
-    ctx.fillStyle = col + '55';
-    ctx.fillRect(cx - w/2, cy - h, w, h*2);
-    // Border
-    ctx.strokeStyle = col;
-    ctx.lineWidth = 2.5;
-    ctx.strokeRect(cx - w/2, cy - h, w, h*2);
-    // Inner bright
-    ctx.fillStyle = col + '99';
-    ctx.fillRect(cx - w/2 + 3, cy - h + 4, w - 6, h*2 - 8);
-  } else {
-    // Danger / dark gate
-    ctx.fillStyle = col + '22';
-    ctx.fillRect(cx - w/2, cy - h, w, h*2);
-    ctx.strokeStyle = col + '66';
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(cx - w/2, cy - h, w, h*2);
-    // X mark
-    ctx.strokeStyle = col + '88';
-    ctx.lineWidth = 2;
-    const m = 6;
+    ctx.globalAlpha = a * .82;
+    ctx.fillStyle   = `hsl(${p.hue},80%,65%)`;
     ctx.beginPath();
-    ctx.moveTo(cx - m, cy - m); ctx.lineTo(cx + m, cy + m);
-    ctx.moveTo(cx + m, cy - m); ctx.lineTo(cx - m, cy + m);
-    ctx.stroke();
-  }
-  ctx.restore();
-}
-
-function drawTrail() {
-  if (trailPoints.length < 2) return;
-  for (let i = 1; i < trailPoints.length; i++) {
-    const t = trailPoints[i];
-    const alpha = 1 - (i / trailPoints.length);
-    const col = playerLane === 0
-      ? `rgba(0,255,224,${alpha * 0.6})`
-      : `rgba(255,0,204,${alpha * 0.6})`;
-    ctx.save();
-    ctx.strokeStyle = col;
-    ctx.lineWidth = DRONE_R * 0.9 * (1 - i / trailPoints.length);
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(trailPoints[i-1].x, trailPoints[i-1].y);
-    ctx.lineTo(t.x, t.y);
-    ctx.stroke();
-    ctx.restore();
-  }
-}
-
-function drawDrone() {
-  const col = playerLane === 0 ? COL_CYAN : COL_MAGENTA;
-  const invuln = invulnTimer > 0;
-
-  // Dash glow
-  if (dashTimer > 0) {
-    ctx.save();
-    ctx.shadowColor = col;
-    ctx.shadowBlur = 30;
-    for (let r = DRONE_R + 10; r > 0; r -= 5) {
-      ctx.beginPath();
-      ctx.arc(PLAYER_X, playerY, r, 0, Math.PI*2);
-      ctx.strokeStyle = col + '44';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  // Invuln flicker
-  if (invuln && (frameCount % 6 < 3)) {
-    ctx.save();
-    ctx.globalAlpha = 0.4;
-  }
-
-  ctx.save();
-  ctx.shadowColor = col;
-  ctx.shadowBlur = 20;
-
-  // Body
-  ctx.beginPath();
-  ctx.arc(PLAYER_X, playerY, DRONE_R, 0, Math.PI*2);
-  ctx.fillStyle = col;
-  ctx.fill();
-
-  // Inner
-  ctx.beginPath();
-  ctx.arc(PLAYER_X, playerY, DRONE_R * 0.55, 0, Math.PI*2);
-  ctx.fillStyle = '#ffffff';
-  ctx.fill();
-
-  // Wings
-  ctx.fillStyle = col + 'cc';
-  ctx.fillRect(PLAYER_X - DRONE_R * 1.8, playerY - 3, DRONE_R * 1.4, 6);
-  ctx.fillRect(PLAYER_X + DRONE_R * 0.4, playerY - 3, DRONE_R * 1.4, 6);
-
-  ctx.restore();
-
-  if (invuln && (frameCount % 6 < 3)) ctx.restore();
-}
-
-function drawParticles() {
-  particles.forEach(p => {
-    if (p.type === 'ripple') {
-      ctx.save();
-      ctx.globalAlpha = (p.life / p.maxLife) * 0.7;
-      ctx.strokeStyle = p.col;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-      ctx.stroke();
-      ctx.restore();
-      return;
-    }
-    const alpha = p.life / p.maxLife;
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.shadowColor = p.col;
-    ctx.shadowBlur = 6;
-    ctx.fillStyle = p.col;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.size * alpha, 0, Math.PI*2);
+    ctx.arc(lx(p.x), ly(p.y), lx(p.sz) * a, 0, Math.PI*2);
     ctx.fill();
     ctx.restore();
-  });
+  }
+
+  // Dot trail
+  for (const t of dot.trail) {
+    ctx.save();
+    ctx.globalAlpha = t.l * .45;
+    ctx.fillStyle   = `hsl(${hue},85%,68%)`;
+    ctx.beginPath();
+    ctx.arc(lx(t.x), ly(t.y), lx(DOT_R * .65 * t.l), 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Dot glow
+  const dg = ctx.createRadialGradient(
+    lx(DOT_X), ly(dot.y), 0,
+    lx(DOT_X), ly(dot.y), lx(DOT_R * 2)
+  );
+  dg.addColorStop(0,   `hsl(${hue},90%,95%)`);
+  dg.addColorStop(.45, `hsl(${hue},85%,68%)`);
+  dg.addColorStop(1,   `hsla(${hue},80%,55%,0)`);
+  ctx.save();
+  ctx.fillStyle = dg;
+  ctx.beginPath();
+  ctx.arc(lx(DOT_X), ly(dot.y), lx(DOT_R * 2), 0, Math.PI*2);
+  ctx.fill();
+  // solid core
+  ctx.fillStyle = '#fff';
+  ctx.beginPath();
+  ctx.arc(lx(DOT_X), ly(dot.y), lx(DOT_R * .5), 0, Math.PI*2);
+  ctx.fill();
+  ctx.restore();
 }
 
-function drawHUD() {
-  // Score
+function drawHUD(W, H) {
+  const pad = lx(14), fs = lx(13);
   ctx.save();
-  ctx.font = 'bold 28px "Segoe UI", system-ui';
-  ctx.fillStyle = '#ffffff';
-  ctx.textAlign = 'center';
-  ctx.shadowColor = '#00ffe0';
-  ctx.shadowBlur = 8;
-  ctx.fillText(score, LOGIC_W / 2, 44);
-  ctx.restore();
+  ctx.textBaseline = 'top';
+
+  // Score
+  ctx.font      = `bold ${fs}px 'Segoe UI',system-ui,sans-serif`;
+  ctx.fillStyle = '#fff';
+  ctx.textAlign = 'left';
+  ctx.fillText(Math.floor(scoreVis), pad, ly(WALL_H) + ly(9));
 
   // Best
-  ctx.save();
-  ctx.font = '13px "Segoe UI", system-ui';
-  ctx.fillStyle = '#8899cc';
-  ctx.textAlign = 'center';
-  ctx.fillText('BEST ' + best, LOGIC_W / 2, 62);
-  ctx.restore();
+  ctx.font      = `${lx(11)}px 'Segoe UI',system-ui,sans-serif`;
+  ctx.fillStyle = 'rgba(255,255,255,.4)';
+  ctx.fillText(`BEST ${best}`, pad, ly(WALL_H) + ly(22));
 
   // Combo
-  if (combo >= 2) {
-    ctx.save();
-    ctx.font = 'bold 16px "Segoe UI", system-ui';
-    ctx.fillStyle = '#ffee00';
+  if (combo > 0) {
+    ctx.font      = `bold ${lx(15)}px 'Segoe UI',system-ui,sans-serif`;
+    ctx.fillStyle = `hsl(${hue},85%,70%)`;
     ctx.textAlign = 'right';
-    ctx.shadowColor = '#ffee00';
-    ctx.shadowBlur = 8;
-    ctx.fillText('×' + combo + ' COMBO', LOGIC_W - 14, 38);
-    ctx.restore();
+    ctx.fillText(`×${combo}`, W - pad, ly(WALL_H) + ly(9));
+  }
+  // Multiplier
+  if (mult > 1) {
+    ctx.font      = `${lx(11)}px 'Segoe UI',system-ui,sans-serif`;
+    ctx.fillStyle = mult >= 5 ? '#ffd700' : `hsl(${hue},70%,65%)`;
+    ctx.textAlign = 'right';
+    ctx.fillText(`${mult}× MULT`, W - pad, ly(WALL_H) + ly(25));
   }
 
-  // Lane labels
-  ctx.save();
-  ctx.font = '11px "Segoe UI", system-ui';
-  ctx.globalAlpha = 0.5;
-  ctx.fillStyle = COL_CYAN;
-  ctx.textAlign = 'left';
-  ctx.fillText('◆ CYAN', 14, LANE_TOP + 4);
-  ctx.fillStyle = COL_MAGENTA;
-  ctx.fillText('◆ MAGENTA', 14, LANE_BOT + 4);
-  ctx.restore();
-
-  // Energy bar
-  drawEnergyBar();
-
-  // Dash ready indicator
-  if (energy >= ENERGY_MAX && dashTimer <= 0) {
-    ctx.save();
-    ctx.font = 'bold 14px "Segoe UI", system-ui';
-    ctx.fillStyle = '#ffffff';
-    ctx.textAlign = 'left';
-    ctx.shadowColor = '#ffffaa';
-    ctx.shadowBlur = 12;
-    const t = Date.now() / 600;
-    ctx.globalAlpha = 0.75 + 0.25 * Math.sin(t);
-    ctx.fillText('⚡ DASH READY', 14, LOGIC_H - 38);
-    ctx.restore();
-  }
-}
-
-function drawEnergyBar() {
-  const barW = LOGIC_W - 28;
-  const barH = 7;
-  const barX = 14;
-  const barY = LOGIC_H - 22;
-
-  // Background
-  ctx.fillStyle = 'rgba(255,255,255,0.08)';
-  ctx.beginPath();
-  ctx.roundRect(barX, barY, barW, barH, 4);
-  ctx.fill();
-
-  // Fill
-  const fillW = (energy / ENERGY_MAX) * barW;
-  if (fillW > 0) {
-    const eg = ctx.createLinearGradient(barX, 0, barX + barW, 0);
-    eg.addColorStop(0, COL_CYAN);
-    eg.addColorStop(1, COL_MAGENTA);
-    ctx.save();
-    ctx.shadowColor = COL_CYAN;
-    ctx.shadowBlur = 8;
-    ctx.fillStyle = eg;
+  // Beat dots
+  const si  = secIdx(runTime);
+  const bpg = SECTIONS[si].bpg;
+  const bib = beatIdx % bpg;
+  const dotY2 = H - ly(WALL_H) - ly(12);
+  const totalDW = lx(bpg * 13);
+  const startDX = (W - totalDW) / 2;
+  for (let b = 0; b < bpg; b++) {
     ctx.beginPath();
-    ctx.roundRect(barX, barY, fillW, barH, 4);
+    ctx.arc(startDX + b * lx(13) + lx(6.5), dotY2,
+            lx(b === bib ? 4 : 2.5), 0, Math.PI*2);
+    ctx.fillStyle = b === bib ? `hsl(${hue},85%,70%)` : 'rgba(255,255,255,.22)';
     ctx.fill();
-    ctx.restore();
   }
 
-  // Label
-  ctx.font = '9px "Segoe UI", system-ui';
-  ctx.fillStyle = 'rgba(255,255,255,0.4)';
-  ctx.textAlign = 'left';
-  ctx.fillText('ENERGY', barX, barY - 3);
+  ctx.restore();
 }
 
-// ─── Start screen ─────────────────────────────────────────────────────────────
-function drawStart() {
-  // BG
-  ctx.fillStyle = COL_BG;
-  ctx.fillRect(0, 0, LOGIC_W, LOGIC_H);
-
-  // Animated background rings
-  const t = frameCount * 0.03;
-  for (let i = 0; i < 5; i++) {
-    const r = 60 + i * 55 + Math.sin(t + i) * 15;
-    ctx.save();
-    ctx.globalAlpha = 0.04 + 0.03 * Math.sin(t + i);
-    ctx.strokeStyle = i % 2 === 0 ? COL_CYAN : COL_MAGENTA;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(LOGIC_W/2, LOGIC_H/2, r, 0, Math.PI*2);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  // Title
+function drawGameOver(W, H) {
   ctx.save();
-  ctx.textAlign = 'center';
-  ctx.shadowBlur = 24;
+  ctx.fillStyle = 'rgba(0,0,0,.55)';
+  ctx.fillRect(0, 0, W, H);
 
-  ctx.shadowColor = COL_CYAN;
-  ctx.font = 'bold 52px "Segoe UI", system-ui';
-  ctx.fillStyle = COL_CYAN;
-  ctx.fillText('PULSE', LOGIC_W/2, LOGIC_H/2 - 40);
+  ctx.textAlign    = 'center';
+  ctx.textBaseline = 'middle';
 
-  ctx.shadowColor = COL_MAGENTA;
-  ctx.fillStyle = COL_MAGENTA;
-  ctx.fillText('GLIDE', LOGIC_W/2, LOGIC_H/2 + 16);
-
-  ctx.shadowBlur = 0;
-  ctx.font = '13px "Segoe UI", system-ui';
-  ctx.fillStyle = 'rgba(255,255,255,0.5)';
-  ctx.fillText('PHASE SHIFT', LOGIC_W/2, LOGIC_H/2 + 38);
-
-  ctx.restore();
-
-  // Tap prompt
-  const alpha = 0.6 + 0.4 * Math.sin(frameCount * 0.07);
-  ctx.save();
-  ctx.globalAlpha = alpha;
-  ctx.textAlign = 'center';
-  ctx.font = 'bold 18px "Segoe UI", system-ui';
-  ctx.fillStyle = '#ffffff';
-  ctx.fillText('Tap to Start', LOGIC_W/2, LOGIC_H/2 + 110);
-  ctx.restore();
-
-  // Instructions
-  ctx.save();
-  ctx.textAlign = 'center';
-  ctx.font = '12px "Segoe UI", system-ui';
-  ctx.fillStyle = 'rgba(136,153,204,0.8)';
-  ctx.fillText('Tap to switch lanes · Match the gate color', LOGIC_W/2, LOGIC_H/2 + 140);
-  ctx.fillText('Perfect timing charges your DASH', LOGIC_W/2, LOGIC_H/2 + 160);
-  ctx.restore();
-
-  // Best score
-  if (best > 0) {
-    ctx.save();
-    ctx.textAlign = 'center';
-    ctx.font = '13px "Segoe UI", system-ui';
-    ctx.fillStyle = '#8899cc';
-    ctx.fillText('BEST  ' + best, LOGIC_W/2, LOGIC_H/2 + 200);
-    ctx.restore();
-  }
-}
-
-function drawGameOver() {
-  // Dim overlay
-  ctx.fillStyle = 'rgba(0,0,0,0.65)';
-  ctx.fillRect(0, 0, LOGIC_W, LOGIC_H);
-
-  ctx.save();
-  ctx.textAlign = 'center';
-
-  // Game Over title
-  ctx.font = 'bold 40px "Segoe UI", system-ui';
-  ctx.fillStyle = '#ff3355';
-  ctx.shadowColor = '#ff3355';
-  ctx.shadowBlur = 20;
-  ctx.fillText('GAME OVER', LOGIC_W/2, LOGIC_H/2 - 70);
-
+  ctx.font      = `bold ${lx(36)}px 'Segoe UI',system-ui,sans-serif`;
+  ctx.fillStyle = '#ff5050';
+  ctx.shadowColor = '#ff0000';
+  ctx.shadowBlur  = lx(18);
+  ctx.fillText('GAME OVER', W/2, H * .36);
   ctx.shadowBlur = 0;
 
-  // Score
-  ctx.font = 'bold 52px "Segoe UI", system-ui';
-  ctx.fillStyle = '#ffffff';
-  ctx.fillText(score, LOGIC_W/2, LOGIC_H/2);
+  ctx.font      = `bold ${lx(30)}px 'Segoe UI',system-ui,sans-serif`;
+  ctx.fillStyle = '#fff';
+  ctx.fillText(Math.floor(score), W/2, H * .46);
 
-  // Best
-  ctx.font = '15px "Segoe UI", system-ui';
-  ctx.fillStyle = score >= best ? '#ffee00' : '#8899cc';
-  ctx.fillText((score >= best ? '★ NEW BEST  ' : 'BEST  ') + best, LOGIC_W/2, LOGIC_H/2 + 32);
+  ctx.font      = `${lx(13)}px 'Segoe UI',system-ui,sans-serif`;
+  ctx.fillStyle = score >= best ? '#ffd700' : 'rgba(255,255,255,.45)';
+  ctx.fillText((score >= best && score > 0 ? '★ NEW BEST  ' : 'BEST  ') + best, W/2, H * .52);
 
-  // Retry
-  const alpha = 0.6 + 0.4 * Math.sin(frameCount * 0.07);
-  ctx.globalAlpha = alpha;
-  ctx.font = 'bold 18px "Segoe UI", system-ui';
-  ctx.fillStyle = '#ffffff';
-  ctx.fillText('Tap to Retry', LOGIC_W/2, LOGIC_H/2 + 100);
-
+  const pulse = .6 + .4 * Math.sin(Date.now() / 480);
+  ctx.globalAlpha = pulse;
+  ctx.font      = `bold ${lx(17)}px 'Segoe UI',system-ui,sans-serif`;
+  ctx.fillStyle = `hsl(185,80%,65%)`;
+  ctx.fillText('TAP TO RETRY', W/2, H * .62);
   ctx.restore();
 }
 
-// ─── Loop ─────────────────────────────────────────────────────────────────────
-function loop() {
+// ── Loop ─────────────────────────────────────────────────────────────────────
+function loop(ts) {
   requestAnimationFrame(loop);
-  frameCount = (frameCount || 0) + 1;
-
-  if (gameState === 'start') {
-    drawStart();
-    return;
-  }
-
-  if (gameState === 'playing') {
-    update();
-    draw();
-  } else if (gameState === 'gameover') {
-    // Still draw world behind
-    draw();
-    drawGameOver();
-    // Continue particles/shake
-    for (let i = particles.length - 1; i >= 0; i--) {
-      const p = particles[i];
-      if (p.type === 'ripple') { p.r += 3; p.life--; if (p.life <= 0) particles.splice(i, 1); continue; }
-      p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.life--;
-      if (p.life <= 0) particles.splice(i, 1);
-    }
-    if (shakeStrength > 0.3) {
-      shakeX = (Math.random()-0.5) * shakeStrength * 2;
-      shakeY = (Math.random()-0.5) * shakeStrength * 2;
-      shakeStrength *= SHAKE_DECAY;
-    } else { shakeX = shakeY = shakeStrength = 0; }
-  }
+  if (!lastTS) lastTS = ts;
+  const dt = Math.min((ts - lastTS) / 1000, .05);
+  lastTS = ts;
+  if (gState === 'playing') update(dt);
+  render();
 }
 
-// ─── Boot ─────────────────────────────────────────────────────────────────────
-frameCount = 0;
-loop();
+// ── Boot ─────────────────────────────────────────────────────────────────────
+gState = 'start';
+requestAnimationFrame(loop);
 
 })();
 </script>
